@@ -135,4 +135,11 @@ Este Starter Kit é o braço **Open Core** do **Above All**. A edição
 - **HITL assíncrono** — aprovação humana por Telegram, com assinatura.
 - **Above All UI** — Command Center Kanban `DRAFT → SUBMITTED → AUTHORIZED`.
 
+## Licença
+
+O Starter Kit é **Open Source, Apache-2.0** — ver [`LICENSE`](LICENSE). Podes
+usar, modificar e distribuir, inclusive em produtos comerciais, mantendo o
+aviso de copyright. Os componentes Enterprise (MDS-Core, UIA, HITL, Command
+Center) são **proprietários** e não fazem parte deste pacote.
+
 **Enterprise Grade. Fail-Closed. Human-in-the-Loop.**
