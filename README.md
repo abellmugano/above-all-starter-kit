@@ -8,6 +8,8 @@
 [![Version](https://img.shields.io/badge/version-v0.1.0-blue.svg)](RELEASE_NOTES_v0.1.0.md)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?logo=discord&logoColor=white)](https://discord.gg/FpHfXv5vNW)
 
+**Languages:** [English](./README.md) · [Português](./docs/i18n/README.pt.md) · [中文](./docs/i18n/README.zh-CN.md) · [हिन्दी](./docs/i18n/README.hi.md) · [العربية](./docs/i18n/README.ar.md)
+
 > **Poupe 80% em custos de API e bloqueie injeções de prompt.**
 > **O kit essencial para Agentes de IA seguros.**
 
@@ -114,6 +116,8 @@ above-all-starter-kit/
 ├── RELEASE_NOTES_v0.1.0.md   # Texto da release v0.1.0
 ├── LICENSE                    # Apache-2.0
 ├── assets/brand/above-all-emblem-512.png # Emblema oficial Above All
+├── providers.asia.example.json # Exemplos seguros de residência regional
+├── docs/                      # i18n, data residency e canonicalização
 ├── SECURITY.md                # Política de segurança
 ├── docker-compose.yml         # Apenas o Ollama (porta 11434)
 ├── providers.json             # Cascata de providers (sem segredos)
@@ -168,6 +172,15 @@ visão futura de roadmap e não faz parte do escopo v0.1.
 <!-- DISCORD_LINK_START -->
 - **Discord:** [Entrar no servidor Above All](https://discord.gg/FpHfXv5vNW) — convite permanente.
 <!-- DISCORD_LINK_END -->
+
+---
+
+## Languages, regional guidance and HITL templates
+
+- [Português](./docs/i18n/README.pt.md) · [中文](./docs/i18n/README.zh-CN.md) · [हिन्दी](./docs/i18n/README.hi.md) · [العربية](./docs/i18n/README.ar.md)
+- [Data residency modes](./docs/DATA_RESIDENCY.md) — global, enterprise on-premise, china-local-only, india-edge, mena-residency.
+- [Unicode canonicalization and `uia_pass_token`](./docs/CANONICALIZATION.md) — paridade Python↔JS RFC 8785/JCS.
+- [Localized HITL and security-alert templates](./docs/i18n/HITL_TEMPLATES.md) — Telegram, Discord e WhatsApp; Feishu, DingTalk e WeChat Work ficam como roadmap.
 
 ---
 

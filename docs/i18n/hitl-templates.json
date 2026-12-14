@@ -1,0 +1,108 @@
+{
+  "schema": "aboveall.hitl-templates/1",
+  "placeholders": [
+    "title",
+    "plain_summary",
+    "risk_level",
+    "action_id",
+    "alert_type",
+    "ip",
+    "safe_mode",
+    "approve",
+    "reject"
+  ],
+  "channel_rendering": {
+    "telegram": {
+      "format": "HTML",
+      "text": "<b>{title}</b>\n\n{body}",
+      "actions": [
+        "{approve}",
+        "{reject}"
+      ]
+    },
+    "discord": {
+      "format": "Embed",
+      "embed_title": "{title}",
+      "embed_description": "{body}",
+      "actions": [
+        "{approve}",
+        "{reject}"
+      ]
+    },
+    "whatsapp": {
+      "format": "Plain text / provider buttons",
+      "text": "{title}\n\n{body}",
+      "note": "Keep under ~900 characters; refer to the action ID; never include tokens or webhook URLs."
+    }
+  },
+  "locales": {
+    "en": {
+      "hitl": {
+        "title": "HITL approval required",
+        "body": "{plain_summary}\n\nRisk: {risk_level}\nAction: {action_id}",
+        "approve": "✅ Approve",
+        "reject": "❌ Reject"
+      },
+      "security_alert": {
+        "title": "Security alert",
+        "body": "Type: {alert_type}\nIP: {ip}\nSafe Mode: {safe_mode}\nAction: {action_id}"
+      }
+    },
+    "pt": {
+      "hitl": {
+        "title": "Aprovação HITL necessária",
+        "body": "{plain_summary}\n\nRisco: {risk_level}\nAção: {action_id}",
+        "approve": "✅ Aprovar",
+        "reject": "❌ Rejeitar"
+      },
+      "security_alert": {
+        "title": "Alerta de segurança",
+        "body": "Tipo: {alert_type}\nIP: {ip}\nSafe Mode: {safe_mode}\nAção: {action_id}"
+      }
+    },
+    "zh-CN": {
+      "hitl": {
+        "title": "需要 HITL 批准",
+        "body": "{plain_summary}\n\n风险：{risk_level}\n操作：{action_id}",
+        "approve": "✅ 批准",
+        "reject": "❌ 拒绝"
+      },
+      "security_alert": {
+        "title": "安全警报",
+        "body": "类型：{alert_type}\nIP：{ip}\nSafe Mode：{safe_mode}\n操作：{action_id}"
+      }
+    },
+    "hi": {
+      "hitl": {
+        "title": "HITL स्वीकृति आवश्यक",
+        "body": "{plain_summary}\n\nजोखिम: {risk_level}\nकार्रवाई: {action_id}",
+        "approve": "✅ स्वीकृत करें",
+        "reject": "❌ अस्वीकार करें"
+      },
+      "security_alert": {
+        "title": "सुरक्षा चेतावनी",
+        "body": "प्रकार: {alert_type}\nIP: {ip}\nSafe Mode: {safe_mode}\nकार्रवाई: {action_id}"
+      }
+    },
+    "ar": {
+      "hitl": {
+        "title": "مطلوب اعتماد HITL",
+        "body": "{plain_summary}\n\nالمخاطر: {risk_level}\nالإجراء: {action_id}",
+        "approve": "✅ اعتماد",
+        "reject": "❌ رفض"
+      },
+      "security_alert": {
+        "title": "تنبيه أمني",
+        "body": "النوع: {alert_type}\nIP: {ip}\nSafe Mode: {safe_mode}\nالإجراء: {action_id}"
+      }
+    }
+  },
+  "roadmap": {
+    "asian_channels": [
+      "Feishu",
+      "DingTalk",
+      "WeChat Work"
+    ],
+    "note": "Render the same localized payload and map the signed decision links/buttons to each channel card format. Not implemented in the current release."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Omni 模型路由器",
+    "description": "感知 PII、厂商无关的模型路由，支持回退。"
+  }
+}

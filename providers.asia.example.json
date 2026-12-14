@@ -1,0 +1,104 @@
+{
+  "schema": "aboveall.providers.asia.example/1",
+  "note": "Exemplos seguros, sem chaves reais. O Omni Model Router lê fallback_enabled, routing e providers do providers.json ativo. Copie um perfil para dsh-harness/providers.json (ou providers.json no Starter Kit) e defina as variáveis api_key_env no ambiente.",
+  "profiles": {
+    "china-local-only": {
+      "residency_mode": "china-local-only",
+      "fallback_enabled": false,
+      "routing": {
+        "simple_max_chars": 280
+      },
+      "providers": {
+        "ollama": {
+          "enabled": true,
+          "type": "ollama",
+          "base_url": "http://127.0.0.1:11434",
+          "model": "qwen2.5-coder:7b",
+          "timeout_ms": 120000
+        },
+        "deepseek": {
+          "enabled": false,
+          "type": "openai-compatible",
+          "base_url": "https://api.deepseek.com/v1",
+          "model": "deepseek-chat",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "timeout_ms": 120000,
+          "note": "Desativado em modo local-only. Ativar apenas após aprovação legal/segurança para cloud doméstica."
+        }
+      },
+      "notes": [
+        "Qwen/Ollama é o caminho local aprovado para este modo.",
+        "fallback_enabled=false impede fuga automática para cloud.",
+        "Nenhuma chave é incluída neste ficheiro; usar api_key_env no ambiente."
+      ]
+    },
+    "india-edge": {
+      "residency_mode": "india-edge",
+      "fallback_enabled": true,
+      "routing": {
+        "simple_max_chars": 280
+      },
+      "providers": {
+        "ollama": {
+          "enabled": true,
+          "type": "ollama",
+          "base_url": "http://127.0.0.1:11434",
+          "model": "qwen2.5-coder:0.5b",
+          "timeout_ms": 120000
+        },
+        "deepseek": {
+          "enabled": true,
+          "type": "openai-compatible",
+          "base_url": "https://api.deepseek.com/v1",
+          "model": "deepseek-chat",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "timeout_ms": 120000
+        },
+        "openai": {
+          "enabled": false,
+          "type": "openai-compatible",
+          "base_url": "https://llm.india-region.example.invalid/v1",
+          "model": "regional-approved-model",
+          "api_key_env": "INDIA_REGIONAL_API_KEY",
+          "timeout_ms": 120000,
+          "note": "Opção regional desativada por omissão. Selecionar apenas com endpoint e DPA aprovados; o router escolhe deepseek enquanto este estiver ativo."
+        }
+      },
+      "notes": [
+        "Ollama local trata tarefas simples/PII; DeepSeek é o provider cloud predefinido.",
+        "A opção regional fica no slot openai com URL .invalid; substituir apenas pelo endpoint aprovado.",
+        "Usar api_key_env; nunca colar chaves no JSON."
+      ]
+    },
+    "mena-residency": {
+      "residency_mode": "mena-residency",
+      "fallback_enabled": true,
+      "routing": {
+        "simple_max_chars": 280
+      },
+      "providers": {
+        "ollama": {
+          "enabled": true,
+          "type": "ollama",
+          "base_url": "http://127.0.0.1:11434",
+          "model": "qwen2.5-coder:0.5b",
+          "timeout_ms": 120000
+        },
+        "deepseek": {
+          "enabled": true,
+          "type": "openai-compatible",
+          "base_url": "https://llm.mena-region.example.invalid/v1",
+          "model": "regional-approved-model",
+          "api_key_env": "MENA_CLOUD_API_KEY",
+          "timeout_ms": 120000,
+          "note": "O slot deepseek é usado como transporte OpenAI-compatible para o gateway regional aprovado da MENA. Substituir o domínio .invalid pelo endpoint contratado."
+        }
+      },
+      "notes": [
+        "Ollama local é o primeiro nível; o gateway regional MENA é o segundo nível.",
+        "Restringir egress ao endpoint regional aprovado e manter logs/ledger no país/região acordados.",
+        "API key apenas via MENA_CLOUD_API_KEY no ambiente."
+      ]
+    }
+  }
+}
