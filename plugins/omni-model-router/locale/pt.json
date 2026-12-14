@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Omni Model Router",
+    "description": "Roteamento PII-aware e agnóstico ao provider, com fallback."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@local/cyber-sentinel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prompt-injection detection, HTTP rate limiting, HITL alerts and safe mode.",
+  "type": "module",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ]
+}

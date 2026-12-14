@@ -1,0 +1,138 @@
+# Above All — Starter Kit
+
+> **Poupe 80% em custos de API e bloqueie injeções de prompt.**
+> **O kit essencial para Agentes de IA seguros.**
+
+O **Above All Starter Kit** traz os dois plugins que transformam um Harness
+genérico num agente de IA economicamente sustentável e resistente a ataques:
+
+| Plugin | O que faz | Impacto |
+| --- | --- | --- |
+| **Omni Model Router** | Encaminha cada pedido para o modelo mais barato que resolve o problema: Ollama local para tarefas simples e dados PII, DeepSeek/OpenAI/Anthropic para o que é realmente complexo. | Até **80% de redução** na fatura de API. |
+| **Cyber Sentinel** | Deteta e bloqueia prompt injection e SQL injection, aplica rate limiting HTTP e ativa Safe Mode com alerta HITL. | **Zero confiança** no input do utilizador. |
+
+Os dois foram desenhados para trabalhar em conjunto: o Router decide **onde**
+corre o pedido; o Sentinela decide **se** o pedido pode correr.
+
+---
+
+## Porque é que isto importa
+
+- **Custos previsíveis.** Uma saudação ou um resumo curto não precisam de um
+  modelo de topo. O Router responde localmente e reserva o cloud para código,
+  arquitetura e raciocínio complexo.
+- **Dados sensíveis ficam em casa.** Se o pedido contém CPF, cartão ou outro
+  PII, o Router força o Ollama local. Se o Ollama estiver offline, o pedido é
+  **bloqueado** — nunca é enviado para a cloud como fallback silencioso.
+- **Fail-closed por defeito.** Uma tentativa de injeção bloqueia a chamada ao
+  modelo. Ataques graves colocam o agente em Safe Mode até aprovação humana.
+- **Sem dependências npm.** Os plugins são JavaScript puro e correm no Host do
+  DeepSeek Harness.
+
+---
+
+## Instalação em 3 passos
+
+### 1. Suba o Ollama local
+
+```bash
+docker compose up -d
+
+# Descarregue os modelos usados por defeito:
+docker exec above-all-ollama ollama pull qwen2.5-coder:0.5b
+docker exec above-all-ollama ollama pull nomic-embed-text
+```
+
+O Ollama fica disponível em `http://127.0.0.1:11434`.
+
+### 2. Copie os plugins e configure
+
+```bash
+# Copie as duas pastas para o diretório de plugins do seu Harness:
+cp -r plugins/omni-model-router  <dsh-harness>/plugins/
+cp -r plugins/cyber-sentinel      <dsh-harness>/plugins/
+
+# Copie a configuração para a raiz do Harness:
+cp providers.json <dsh-harness>/providers.json
+cp .env.example   <dsh-harness>/.env       # e preencha DEEPSEEK_API_KEY
+```
+
+No Windows (PowerShell), use `Copy-Item -Recurse` para as pastas e
+`Copy-Item` para os ficheiros.
+
+> O Omni Model Router lê `providers.json` e `.env` a **dois níveis acima** da
+> pasta do plugin — por isso a estrutura `plugins/omni-model-router` é
+> obrigatória. `providers.json` controla `enabled`, `base_url`, `model`,
+> `timeout_ms` e `api_key_env` de cada provider.
+
+### 3. Ative no DeepSeek Harness
+
+No DSH: **Plugins → Add plugin** e aponte para cada uma das pastas, ou
+adicione os bundles ao perfil:
+
+```yaml
+- insert:
+    - id: omni-model-router
+      name: '@local/omni-model-router'
+    - id: cyber-sentinel
+      name: '@local/cyber-sentinel'
+```
+
+Valide que o Sentinela está vivo:
+
+```bash
+curl http://127.0.0.1:8092/health
+```
+
+E confirme no agente que a ferramenta `cyber_sentinel_status` responde.
+
+---
+
+## Ver o Router a decidir
+
+Cada decisão fica registada em `<dsh-harness>/.cache/omni-model-router.log`:
+
+```text
+[Model-Router] Tarefa simples -> Roteada para Ollama (Local)
+[Model-Router] Tarefa complexa -> Roteada para DeepSeek (Cloud)
+[Model-Router] Tarefa com PII -> Forçada para Ollama (Local)
+```
+
+## O que está incluído
+
+```text
+above-all-starter-kit/
+├── README.md                  # Este guia
+├── docker-compose.yml         # Apenas o Ollama (porta 11434)
+├── providers.json             # Cascata de providers (sem segredos)
+├── .env.example               # Template de chaves de API
+└── plugins/
+    ├── omni-model-router/     # Roteamento por custo e PII
+    └── cyber-sentinel/        # Defesa ativa + rate limiting + HITL
+```
+
+## Segurança e limitações
+
+- Este kit é um **ponto de partida**. Para produção, corra o Sentinela em
+  contentor isolado (`plugins/cyber-sentinel/Dockerfile`), com rede restrita e
+  o ledger num volume persistente.
+- As chaves de API vivem **apenas** no `.env` do Harness. Nunca as coloque em
+  `providers.json` nem no repositório.
+- O HITL (`async-hitl`, disponível na edição Enterprise) é necessário para
+  aprovar ações após um Safe Mode. Sem ele, o agente permanece bloqueado —
+  que é o comportamento **fail-closed** pretendido.
+- O Router não substitui revisão humana de decisões irreversíveis.
+
+---
+
+## Quer a plataforma completa?
+
+Este Starter Kit é o braço **Open Core** do **Above All**. A edição
+**Enterprise** acrescenta:
+
+- **MDS-Core** — identidade de artefactos, hash canónico e grafo de proveniência.
+- **UIA** — auditoria automática em três dimensões com evidência física.
+- **HITL assíncrono** — aprovação humana por Telegram, com assinatura.
+- **Above All UI** — Command Center Kanban `DRAFT → SUBMITTED → AUTHORIZED`.
+
+**Enterprise Grade. Fail-Closed. Human-in-the-Loop.**

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Cyber Sentinel",
+    "description": "Guarda de prompt injection, rate limiting, alertas HITL e safe mode."
+  }
+}

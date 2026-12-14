@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none" role="img" aria-label="Cyber Sentinel">
+  <path d="M18 4l11 4v9c0 7-4.5 11.5-11 15-6.5-3.5-11-8-11-15V8l11-4z" stroke="#3D4C63" stroke-width="2"/>
+  <circle cx="18" cy="17" r="4" stroke="#5B6CFF" stroke-width="2"/>
+  <path d="M18 21v5" stroke="#5B6CFF" stroke-width="2" stroke-linecap="round"/>
+  <path d="M12 27l12 0" stroke="#1F9D8B" stroke-width="2" stroke-linecap="round"/>
+</svg>

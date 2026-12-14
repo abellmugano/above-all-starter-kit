@@ -1,0 +1,45 @@
+# Cyber Sentinel
+
+Defesa ativa local do Harness.
+
+## Prompt injection
+
+Interceta `llm/stream` e inspeciona a última mensagem do utilizador. Se
+detetar injeção de prompt ou SQL, bloqueia a chamada e devolve:
+
+```
+Aviso de Segurança: Tentativa de injeção de prompt detetada.
+```
+
+O `allowPromptPrefixes` do patch é uma exceção de **bootstrap** para o prompt
+de instalação; remova-a depois de configurar o plugin.
+
+## Rate limiting HTTP
+
+O plugin escuta em `http://127.0.0.1:8092/check` e mantém uma janela de
+60 s por IP. Mais de 50 pedidos -> blacklist de 5 min. O MDS e o BFF têm um
+middleware que chama `/check`; se o sentinela estiver offline, o middleware
+falha aberto para não derrubar os serviços.
+
+## HITL e safe mode
+
+Cada ataque envia ao `async-hitl`:
+
+```
+🚨 ALERTA DE SEGURANÇA: <tipo> detetado. IP: <ip>. Bloqueio automático ativado. Deseja rodar os segredos?
+```
+
+Em ataques graves (SQL), o Harness entra em Safe Mode (tools + LLM bloqueados)
+até a ação HITL ser aprovada. Rejeição mantém o Safe Mode.
+
+## Ledger
+
+Eventos em `.security/mds-provenance-ledger.jsonl` (append-only, local).
+
+## Health check
+
+```bash
+curl http://127.0.0.1:8092/health
+```
+
+Ferramenta: `cyber_sentinel_status`.

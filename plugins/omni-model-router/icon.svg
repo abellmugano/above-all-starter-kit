@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none" role="img" aria-label="Omni Model Router">
+  <circle cx="18" cy="18" r="12" stroke="#3D4C63" stroke-width="2"/>
+  <path d="M6 18h24M18 6c4 4 4 20 0 24M18 6c-4 4-4 20 0 24" stroke="#5B6CFF" stroke-width="1.6"/>
+  <circle cx="18" cy="18" r="3" fill="#1F9D8B"/>
+</svg>

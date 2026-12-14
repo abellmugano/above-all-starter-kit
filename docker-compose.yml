@@ -1,0 +1,18 @@
+# Above All Starter Kit — apenas o Ollama local.
+#
+#   docker compose up -d
+#   docker exec above-all-ollama ollama pull qwen2.5-coder:0.5b
+#   docker exec above-all-ollama ollama pull nomic-embed-text
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: above-all-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+
+volumes:
+  ollama-data:
