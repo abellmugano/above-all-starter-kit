@@ -1,5 +1,9 @@
 # Above All — Starter Kit
 
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-v0.1.0-blue.svg)](RELEASE_NOTES_v0.1.0.md)
+[![Discord](https://img.shields.io/badge/Discord-coming%20soon-5865F2?logo=discord&logoColor=white)](#community--support)
+
 > **Poupe 80% em custos de API e bloqueie injeções de prompt.**
 > **O kit essencial para Agentes de IA seguros.**
 
@@ -103,6 +107,9 @@ Cada decisão fica registada em `<dsh-harness>/.cache/omni-model-router.log`:
 ```text
 above-all-starter-kit/
 ├── README.md                  # Este guia
+├── RELEASE_NOTES_v0.1.0.md   # Texto da release v0.1.0
+├── LICENSE                    # Apache-2.0
+├── SECURITY.md                # Política de segurança
 ├── docker-compose.yml         # Apenas o Ollama (porta 11434)
 ├── providers.json             # Cascata de providers (sem segredos)
 ├── .env.example               # Template de chaves de API
@@ -134,6 +141,20 @@ Este Starter Kit é o braço **Open Core** do **Above All**. A edição
 - **UIA** — auditoria automática em três dimensões com evidência física.
 - **HITL assíncrono** — aprovação humana por Telegram, com assinatura.
 - **Above All UI** — Command Center Kanban `DRAFT → SUBMITTED → AUTHORIZED`.
+
+## Community & Support
+
+- **Dúvidas, bugs e ideias:** abra uma issue em
+  [GitHub Issues](https://github.com/abellmugano/above-all-starter-kit/issues).
+- **Contribuições:** pull requests são bem-vindos, desde que não incluam
+  segredos, dados pessoais nem ficheiros `.env`. As contribuições são aceites
+  ao abrigo da licença Apache-2.0.
+- **Segurança:** **não** abra uma issue pública para vulnerabilidades. Siga a
+  política de divulgação responsável em [`SECURITY.md`](SECURITY.md).
+- **Discord:** comunidade em breve. O convite será publicado aqui no
+  lançamento. <!-- TODO: substituir o link placeholder pelo convite real do Discord -->
+
+---
 
 ## Licença
 
