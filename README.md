@@ -142,6 +142,15 @@ Este Starter Kit é o braço **Open Core** do **Above All**. A edição
 - **HITL assíncrono** — aprovação humana por Telegram, com assinatura.
 - **Above All UI** — Command Center Kanban `DRAFT → SUBMITTED → AUTHORIZED`.
 
+### Interessado em Enterprise?
+
+Para uma **Auditoria UIA**, um **Piloto Pago On-Premise de 30 dias**, uma
+**Licença Enterprise anual** ou para explorar o **Cordis Hub**, abra uma issue em
+[GitHub Issues](https://github.com/abellmugano/above-all-starter-kit/issues) com
+o título `Enterprise:` ou contacte `abellmugano` via GitHub. Não partilhe
+segredos, chaves, dados de clientes ou URLs internas em issues. IoRT é apenas
+visão futura de roadmap e não faz parte do escopo v0.1.
+
 ## Community & Support
 
 - **Dúvidas, bugs e ideias:** abra uma issue em
