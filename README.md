@@ -2,7 +2,7 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-v0.1.0-blue.svg)](RELEASE_NOTES_v0.1.0.md)
-[![Discord](https://img.shields.io/badge/Discord-coming%20soon-5865F2?logo=discord&logoColor=white)](#community--support)
+[![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?logo=discord&logoColor=white)](https://discord.gg/FpHfXv5vNW)
 
 > **Poupe 80% em custos de API e bloqueie injeções de prompt.**
 > **O kit essencial para Agentes de IA seguros.**
@@ -161,8 +161,7 @@ visão futura de roadmap e não faz parte do escopo v0.1.
 - **Segurança:** **não** abra uma issue pública para vulnerabilidades. Siga a
   política de divulgação responsável em [`SECURITY.md`](SECURITY.md).
 <!-- DISCORD_LINK_START -->
-- **Discord:** comunidade em breve. O convite será publicado aqui no
-  lançamento. <!-- TODO: substituir o link placeholder pelo convite real do Discord -->
+- **Discord:** [Entrar no servidor Above All](https://discord.gg/FpHfXv5vNW) — convite permanente.
 <!-- DISCORD_LINK_END -->
 
 ---
