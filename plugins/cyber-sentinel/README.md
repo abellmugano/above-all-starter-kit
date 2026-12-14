@@ -11,8 +11,9 @@ detetar injeção de prompt ou SQL, bloqueia a chamada e devolve:
 Aviso de Segurança: Tentativa de injeção de prompt detetada.
 ```
 
-O `allowPromptPrefixes` do patch é uma exceção de **bootstrap** para o prompt
-de instalação; remova-a depois de configurar o plugin.
+Este kit é distribuído **sem exceções de bootstrap**: `allowPromptPrefixes`
+fica vazio por defeito. Se precisares de uma exceção temporária durante a
+instalação, adiciona-a no teu perfil e remove-a imediatamente depois.
 
 ## Rate limiting HTTP
 

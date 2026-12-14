@@ -1,6 +1,3 @@
 - insert:
     - id: cyber-sentinel
       name: '@local/cyber-sentinel'
-      config:
-        allowPromptPrefixes:
-          - "Omni-Router, excelente. Agora que o fluxo E2E está validado"

@@ -1,0 +1,20 @@
+# Segredos e estado local do Starter Kit
+.env
+.env.*
+!.env.example
+
+# Estado gerado em runtime
+.cache/
+data/
+*.log
+*.db
+*.db-wal
+*.db-shm
+
+# Python / Node
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+
