@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/brand/above-all-emblem-512.png" alt="Above All emblem — AI Governance" width="140" />
+</p>
+
 # Above All — Starter Kit
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
@@ -109,6 +113,7 @@ above-all-starter-kit/
 ├── README.md                  # Este guia
 ├── RELEASE_NOTES_v0.1.0.md   # Texto da release v0.1.0
 ├── LICENSE                    # Apache-2.0
+├── assets/brand/above-all-emblem-512.png # Emblema oficial Above All
 ├── SECURITY.md                # Política de segurança
 ├── docker-compose.yml         # Apenas o Ollama (porta 11434)
 ├── providers.json             # Cascata de providers (sem segredos)
@@ -172,5 +177,8 @@ O Starter Kit é **Open Source, Apache-2.0** — ver [`LICENSE`](LICENSE). Podes
 usar, modificar e distribuir, inclusive em produtos comerciais, mantendo o
 aviso de copyright. Os componentes Enterprise (MDS-Core, UIA, HITL, Command
 Center) são **proprietários** e não fazem parte deste pacote.
+
+> **Brand:** Above All emblem — brand asset of Abel Mugano. The Apache-2.0
+> license covers the code; the emblem is not licensed under Apache-2.0.
 
 **Enterprise Grade. Fail-Closed. Human-in-the-Loop.**
