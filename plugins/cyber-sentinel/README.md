@@ -33,6 +33,14 @@ Cada ataque envia ao `async-hitl`:
 Em ataques graves (SQL), o Harness entra em Safe Mode (tools + LLM bloqueados)
 até a ação HITL ser aprovada. Rejeição mantém o Safe Mode.
 
+## Alertas Discord
+
+Defina `DISCORD_WEBHOOK_URL` no `.env` do Harness com um Incoming Webhook do
+canal `#alertas-cyber-sentinel`. O Sentinel envia um embed rico com tipo, IP,
+estado do Safe Mode e (quando existe) o `action_id` HITL. O webhook é opcional:
+se falhar ou o token for inválido, o alerta é registado no ledger, o bloqueio
+e o Safe Mode **mantêm-se** (fail-closed).
+
 ## Ledger
 
 Eventos em `.security/mds-provenance-ledger.jsonl` (append-only, local).

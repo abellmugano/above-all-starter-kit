@@ -35,6 +35,7 @@ function envOrFile(name, fallback = '') {
 }
 
 const HITL_TOKEN = envOrFile('HITL_INTERNAL_TOKEN')
+const DISCORD_WEBHOOK_URL = envOrFile('DISCORD_WEBHOOK_URL')
 
 mkdirSync(path.dirname(LEDGER_FILE), { recursive: true })
 
@@ -78,6 +79,57 @@ async function notifyHitl(message) {
   }
 }
 
+function discordAlertPayload(type, ip, safe) {
+  return {
+    username: 'Above All Cyber Sentinel',
+    allowed_mentions: { parse: [] },
+    embeds: [
+      {
+        title: '🚨 Cyber Sentinel — alerta de segurança',
+        description:
+          `**${type}** detetado. Bloqueio automático ativado. ` +
+          (safe ? 'Safe Mode ativo até decisão humana.' : 'Ação requer atenção.'),
+        color: 0xe74c3c,
+        fields: [
+          { name: 'Tipo', value: String(type || 'Alerta').slice(0, 1024), inline: true },
+          { name: 'IP', value: String(ip || 'unknown').slice(0, 1024), inline: true },
+          { name: 'Safe Mode', value: safe ? 'ativo' : 'inativo', inline: true },
+        ],
+        footer: { text: 'Above All Cyber Sentinel • fail-closed' },
+        timestamp: new Date().toISOString(),
+      },
+    ],
+  }
+}
+
+async function notifyDiscord(payload) {
+  if (!DISCORD_WEBHOOK_URL) return false
+  try {
+    const response = await fetch(DISCORD_WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(10_000),
+    })
+    if (!response.ok) {
+      console.error(`[cyber-sentinel] Discord HTTP ${response.status}`)
+      record({
+        type: 'Discord alert failed',
+        ip: 'local',
+        service: 'discord',
+        http_status: response.status,
+      })
+      return false
+    }
+    return true
+  } catch (error) {
+    const name = error instanceof Error ? error.name : 'Error'
+    console.error(`[cyber-sentinel] Discord indisponível (${name})`)
+    record({ type: 'Discord alert failed', ip: 'local', service: 'discord', error: name })
+    return false
+  }
+}
+
 function checkRate(ip, service) {
   const key = String(ip || 'unknown')
   const now = Date.now()
@@ -95,6 +147,7 @@ function checkRate(ip, service) {
     rate.set(key, entry)
     record({ type: 'Força Bruta', ip: key, service, count: entry.count })
     void notifyHitl(alertMessage('Força Bruta', key))
+    void notifyDiscord(discordAlertPayload('Força Bruta', key, false))
     return { blocked: true, reason: 'rate-limit' }
   }
   rate.set(key, entry)
@@ -104,6 +157,7 @@ function checkRate(ip, service) {
 function status() {
   return {
     server: `http://${BIND}:${PORT}`,
+    discord_alerts: DISCORD_WEBHOOK_URL !== '',
     ledger: LEDGER_FILE,
     rules: { limit: RATE_LIMIT, window_ms: RATE_WINDOW_MS, block_ms: BLOCK_MS },
     blocked: [...rate.entries()]

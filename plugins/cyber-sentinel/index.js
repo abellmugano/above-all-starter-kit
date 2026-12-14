@@ -23,7 +23,8 @@ export const inject = ['tools', 'llm']
 const PLUGIN_DIR = path.dirname(fileURLToPath(import.meta.url))
 const HARNESS_DIR = path.resolve(PLUGIN_DIR, '..', '..')
 const ENV_FILE = path.join(HARNESS_DIR, '.env')
-const LEDGER_FILE = path.join(HARNESS_DIR, '.security', 'mds-provenance-ledger.jsonl')
+const LEDGER_FILE =
+  process.env.CYBER_SENTINEL_LEDGER_FILE ?? path.join(HARNESS_DIR, '.security', 'mds-provenance-ledger.jsonl')
 const SENTINEL_PORT = Number(process.env.CYBER_SENTINEL_PORT ?? 8092)
 const RATE_LIMIT = 50
 const RATE_WINDOW_MS = 60_000
@@ -99,6 +100,10 @@ const HITL_URL = (
 const HITL_TOKEN = envOrFile(
   'HITL_INTERNAL_TOKEN',
   process.env.HITL_INTERNAL_TOKEN ?? ENV.HITL_INTERNAL_TOKEN ?? '',
+)
+const DISCORD_WEBHOOK_URL = envOrFile(
+  'DISCORD_WEBHOOK_URL',
+  process.env.DISCORD_WEBHOOK_URL ?? ENV.DISCORD_WEBHOOK_URL ?? '',
 )
 
 export function detectPromptInjection(text) {
@@ -187,6 +192,64 @@ export function apply(ctx, config = {}) {
     }
   }
 
+  function discordAlertPayload(type, ip, safe, actionId = null) {
+    const fields = [
+      { name: 'Tipo', value: String(type || 'Alerta'), inline: true },
+      { name: 'IP', value: String(ip || 'unknown'), inline: true },
+      { name: 'Safe Mode', value: safe ? 'ativo' : 'inativo', inline: true },
+    ]
+    if (actionId) fields.push({ name: 'Ação HITL', value: String(actionId), inline: false })
+    return {
+      username: 'Above All Cyber Sentinel',
+      allowed_mentions: { parse: [] },
+      embeds: [
+        {
+          title: '🚨 Cyber Sentinel — alerta de segurança',
+          description:
+            `**${type}** detetado. Bloqueio automático ativado. ` +
+            (safe ? 'Safe Mode ativo até decisão humana.' : 'Ação requer atenção.'),
+          color: 0xe74c3c,
+          fields: fields.map((field) => ({
+            name: field.name.slice(0, 256),
+            value: (field.value.slice(0, 1024) || '—'),
+            inline: Boolean(field.inline),
+          })),
+          footer: { text: 'Above All Cyber Sentinel • fail-closed' },
+          timestamp: new Date().toISOString(),
+        },
+      ],
+    }
+  }
+
+  async function notifyDiscord(payload) {
+    if (!DISCORD_WEBHOOK_URL) return false
+    try {
+      const response = await fetch(DISCORD_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(10_000),
+      })
+      if (!response.ok) {
+        ctx.logger?.warn?.(`cyber-sentinel: Discord HTTP ${response.status}`)
+        record({
+          type: 'Discord alert failed',
+          severe: false,
+          ip: 'local',
+          service: 'discord',
+          http_status: response.status,
+        })
+        return false
+      }
+      return true
+    } catch (error) {
+      const name = error instanceof Error ? error.name : 'Error'
+      ctx.logger?.warn?.(`cyber-sentinel: Discord indisponível (${name})`)
+      record({ type: 'Discord alert failed', severe: false, ip: 'local', service: 'discord', error: name })
+      return false
+    }
+  }
+
   function alertMessage(type, ip, safe) {
     return (
       `🚨 ALERTA DE SEGURANÇA: ${type} detetado. IP: ${ip}. ` +
@@ -196,17 +259,21 @@ export function apply(ctx, config = {}) {
   }
 
   async function handleAttack(detection, ip) {
+    if (detection.severe) safeMode = true
     const action = await notifyHitl(alertMessage(detection.type, ip, detection.severe))
+    const discordNotified = await notifyDiscord(
+      discordAlertPayload(detection.type, ip, detection.severe, action?.action_id ?? null),
+    )
     record({
       type: detection.type,
       severe: detection.severe,
       ip,
       service: 'llm',
       hitl_action: action?.action_id ?? null,
+      discord_notified: discordNotified,
       safe_mode: detection.severe,
     })
     if (detection.severe) {
-      safeMode = true
       safeActionId = action?.action_id ?? null
       if (safeActionId) {
         safeTimer = setInterval(() => void pollSafeMode(safeActionId), 5_000)
@@ -263,6 +330,7 @@ export function apply(ctx, config = {}) {
         count: entry.count,
       })
       void notifyHitl(alertMessage('Força Bruta', key, safeMode))
+      void notifyDiscord(discordAlertPayload('Força Bruta', key, safeMode))
       return { blocked: true, reason: 'rate-limit' }
     }
     rate.set(key, entry)
@@ -272,6 +340,7 @@ export function apply(ctx, config = {}) {
   function status() {
     return {
       safe_mode: safeMode,
+      discord_alerts: DISCORD_WEBHOOK_URL !== '',
       safe_action_id: safeActionId,
       server: `http://127.0.0.1:${SENTINEL_PORT}`,
       ledger: LEDGER_FILE,

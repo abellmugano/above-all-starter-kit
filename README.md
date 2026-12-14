@@ -151,8 +151,10 @@ Este Starter Kit é o braço **Open Core** do **Above All**. A edição
   ao abrigo da licença Apache-2.0.
 - **Segurança:** **não** abra uma issue pública para vulnerabilidades. Siga a
   política de divulgação responsável em [`SECURITY.md`](SECURITY.md).
+<!-- DISCORD_LINK_START -->
 - **Discord:** comunidade em breve. O convite será publicado aqui no
   lançamento. <!-- TODO: substituir o link placeholder pelo convite real do Discord -->
+<!-- DISCORD_LINK_END -->
 
 ---
 
