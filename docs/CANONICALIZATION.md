@@ -39,11 +39,11 @@ não inclui o MDS-Core nem o plugin UIA). As fixtures cobrem chinês, árabe,
 hindi, emoji, família emoji, matemática não-BMP, desert alphabet, caracteres
 combinantes, controlos e um caso de compactação de `null`.
 
-No repositório privado, executar com o ambiente Python do MDS (tem `rfc8785`) e
-Node.js no PATH:
+No repositório privado, executar com o ambiente Python do MDS ativo (tem
+`rfc8785`) e Node.js no PATH:
 
-```powershell
-mds-core\api\.venv\Scripts\python.exe -m unittest tests.test_jcs_unicode_parity -v
+```bash
+python -m unittest tests.test_jcs_unicode_parity -v
 ```
 
 O teste compara: forma canónica Python↔JS, SHA-256 do draft, `compactDraft`

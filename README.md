@@ -127,6 +127,19 @@ above-all-starter-kit/
     └── cyber-sentinel/        # Defesa ativa + rate limiting + HITL
 ```
 
+## Cross-platform
+
+- Corre em **Windows**, **Linux** e **macOS**, incluindo Apple Silicon/arm64.
+- Python 3.11+ e Node.js 24+ para desenvolvimento; o Ollama pode correr em
+  Docker Desktop (Windows/macOS) ou Docker Engine (Linux).
+- O [`.gitattributes`](./.gitattributes) normaliza texto: scripts `.sh`, `.py`,
+  `.js` e `.yml` em LF e `.ps1` em CRLF; evita ruído de line endings entre SOs.
+- A imagem do Ollama no `docker-compose.yml` está fixada por digest e é
+  multi-arch (linux/amd64 + linux/arm64). Em Apple Silicon usa-se a variante
+  arm64 nativa.
+- Em Linux/macOS, se adicionar ou clonar scripts `.sh`, confirme a permissão
+  executável com `chmod +x <script>`.
+
 ## Segurança e limitações
 
 - Este kit é um **ponto de partida**. Para produção, corra o Sentinela em
