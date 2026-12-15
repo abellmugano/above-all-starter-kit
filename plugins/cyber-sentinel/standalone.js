@@ -3,8 +3,8 @@
  *
  * O plugin DSH `cyber-sentinel` faz a defesa de prompt injection/safe mode no
  * Host. Este processo expõe o mesmo rate limiting HTTP em :8092 para o
- * middleware do MDS e do BFF, com blacklist em memória, ledger append-only e
- * alertas async-hitl.
+ * middleware de serviços integrantes, com blacklist em memória, registo
+ * append-only e alertas para integração HITL opcional.
  */
 
 import { createServer } from 'node:http'
@@ -14,7 +14,7 @@ import path from 'node:path'
 const PORT = Number(process.env.CYBER_SENTINEL_PORT ?? 8092)
 const BIND = process.env.CYBER_SENTINEL_BIND ?? '0.0.0.0'
 const HITL_URL = (process.env.HITL_URL ?? 'http://hitl:8090').replace(/\/+$/, '')
-const LEDGER_FILE = process.env.LEDGER_FILE ?? path.join(process.cwd(), 'mds-provenance-ledger.jsonl')
+const LEDGER_FILE = process.env.LEDGER_FILE ?? path.join(process.cwd(), 'cyber-sentinel-ledger.jsonl')
 const RATE_LIMIT = 50
 const RATE_WINDOW_MS = 60_000
 const BLOCK_MS = 5 * 60_000

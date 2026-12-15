@@ -117,7 +117,7 @@ above-all-starter-kit/
 ├── LICENSE                    # Apache-2.0
 ├── assets/brand/above-all-emblem-512.png # Emblema oficial Above All
 ├── providers.asia.example.json # Exemplos seguros de residência regional
-├── docs/                      # i18n, data residency e canonicalização
+├── docs/                      # i18n e templates de alerta do kit
 ├── SECURITY.md                # Política de segurança
 ├── docker-compose.yml         # Apenas o Ollama (porta 11434)
 ├── providers.json             # Cascata de providers (sem segredos)
@@ -144,34 +144,24 @@ above-all-starter-kit/
 
 - Este kit é um **ponto de partida**. Para produção, corra o Sentinela em
   contentor isolado (`plugins/cyber-sentinel/Dockerfile`), com rede restrita e
-  o ledger num volume persistente.
+  o registo local num volume persistente.
 - As chaves de API vivem **apenas** no `.env` do Harness. Nunca as coloque em
   `providers.json` nem no repositório.
-- O HITL (`async-hitl`, disponível na edição Enterprise) é necessário para
-  aprovar ações após um Safe Mode. Sem ele, o agente permanece bloqueado —
+- A aprovação humana assíncrona (HITL) não faz parte deste kit; sem uma
+  integração de aprovação, o agente permanece bloqueado após um Safe Mode —
   que é o comportamento **fail-closed** pretendido.
 - O Router não substitui revisão humana de decisões irreversíveis.
 
 ---
 
-## Quer a plataforma completa?
+## Plataforma Enterprise
 
-Este Starter Kit é o braço **Open Core** do **Above All**. A edição
-**Enterprise** acrescenta:
-
-- **MDS-Core** — identidade de artefactos, hash canónico e grafo de proveniência.
-- **UIA** — auditoria automática em três dimensões com evidência física.
-- **HITL assíncrono** — aprovação humana por Telegram, com assinatura.
-- **Above All UI** — Command Center Kanban `DRAFT → SUBMITTED → AUTHORIZED`.
-
-### Interessado em Enterprise?
-
-Para uma **Auditoria UIA**, um **Piloto Pago On-Premise de 30 dias**, uma
-**Licença Enterprise anual** ou para explorar o **Cordis Hub**, abra uma issue em
+A edição **Enterprise** acrescenta componentes proprietários de auditoria,
+aprovação e governação que não fazem parte deste kit. Para informações
+comerciais, abra uma issue em
 [GitHub Issues](https://github.com/abellmugano/above-all-starter-kit/issues) com
 o título `Enterprise:` ou contacte `abellmugano` via GitHub. Não partilhe
-segredos, chaves, dados de clientes ou URLs internas em issues. IoRT é apenas
-visão futura de roadmap e não faz parte do escopo v0.1.
+segredos, chaves, dados de clientes ou URLs internas em issues.
 
 ## Community & Support
 
@@ -188,11 +178,9 @@ visão futura de roadmap e não faz parte do escopo v0.1.
 
 ---
 
-## Languages, regional guidance and HITL templates
+## Languages and security-alert templates
 
 - [Português](./docs/i18n/README.pt.md) · [中文](./docs/i18n/README.zh-CN.md) · [हिन्दी](./docs/i18n/README.hi.md) · [العربية](./docs/i18n/README.ar.md)
-- [Data residency modes](./docs/DATA_RESIDENCY.md) — global, enterprise on-premise, china-local-only, india-edge, mena-residency.
-- [Unicode canonicalization and `uia_pass_token`](./docs/CANONICALIZATION.md) — paridade Python↔JS RFC 8785/JCS.
 - [Localized HITL and security-alert templates](./docs/i18n/HITL_TEMPLATES.md) — Telegram, Discord e WhatsApp; Feishu, DingTalk e WeChat Work ficam como roadmap.
 
 ---
@@ -201,8 +189,8 @@ visão futura de roadmap e não faz parte do escopo v0.1.
 
 O Starter Kit é **Open Source, Apache-2.0** — ver [`LICENSE`](LICENSE). Podes
 usar, modificar e distribuir, inclusive em produtos comerciais, mantendo o
-aviso de copyright. Os componentes Enterprise (MDS-Core, UIA, HITL, Command
-Center) são **proprietários** e não fazem parte deste pacote.
+aviso de copyright. Os componentes Enterprise são **proprietários** e não
+fazem parte deste pacote.
 
 > **Brand:** Above All emblem — brand asset of Abel Mugano. The Apache-2.0
 > license covers the code; the emblem is not licensed under Apache-2.0.

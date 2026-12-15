@@ -13,8 +13,8 @@ previsíveis, sem dependências npm.
   estiver offline, pedidos com PII são bloqueados (sem fallback silencioso
   para a cloud).
 - **Cyber Sentinel `0.1.0`** — detecta e bloqueia prompt injection e SQL
-  injection, aplica rate limiting HTTP e ativa Safe Mode com alerta HITL
-  (a integração assíncrona HITL faz parte da edição Enterprise).
+  injection, aplica rate limiting HTTP e ativa Safe Mode; pode enviar um
+  alerta para uma integração HITL opcional, que não faz parte deste kit.
 - **Configuração pronta a usar** — `providers.json`, `.env.example` e
   `docker-compose.yml` para subir apenas o Ollama local.
 - **Documentação e governança** — README, política de segurança
@@ -63,11 +63,11 @@ plugins. As chaves cloud são opcionais; o Ollama local funciona sem chaves.
   (`api_key_env`) e não contém chaves.
 - **Fail-closed por defeito.** Uma injeção detectada bloqueia a chamada ao
   modelo. Um pedido com PII nunca é enviado para a cloud como fallback.
-- **Safe Mode precisa de aprovação humana.** Sem o HITL da edição Enterprise,
-  o agente permanece bloqueado após um Safe Mode — é o comportamento
+- **Safe Mode precisa de aprovação humana.** Sem uma integração de aprovação
+  (HITL), o agente permanece bloqueado após um Safe Mode — é o comportamento
   pretendido.
 - **Isto é um ponto de partida, não um hardening de produção.** Para produção,
-  corra o Sentinela em contentor isolado, restrinja a rede e persista o ledger
+  corra o Sentinela em contentor isolado, restrinja a rede e persista o registo
   num volume dedicado. O `docker-compose.yml` publica o Ollama na porta 11434
   em todas as interfaces; restrinja o acesso em ambientes partilhados.
 - **Reporte vulnerabilidades em privado.** Não abra issues públicas com
@@ -75,7 +75,7 @@ plugins. As chaves cloud são opcionais; o Ollama local funciona sem chaves.
 
 ## Licença
 
-Apache-2.0. Os componentes Enterprise (MDS-Core, UIA, HITL, Command Center)
-são proprietários e não fazem parte desta release.
+Apache-2.0. Os componentes Enterprise são proprietários e não fazem parte
+desta release.
 
 **Enterprise Grade. Fail-Closed. Human-in-the-Loop.**

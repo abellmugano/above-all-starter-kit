@@ -5,10 +5,10 @@
  * Defesa ativa local:
  *  - deteta prompt injection / SQL injection em `llm/stream` e bloqueia a
  *    chamada antes de chegar ao provider;
- *  - expõe `http://127.0.0.1:8092/check` para o middleware do MDS e do BFF
+ *  - expõe `http://127.0.0.1:8092/check` para o middleware de serviços integrantes
  *    aplicar rate limiting por IP (>50 pedidos/min -> blacklist temporária);
- *  - regista eventos em `.security/mds-provenance-ledger.jsonl`;
- *  - alerta o async-hitl (Telegram) e, em ataques graves, entra em Safe Mode
+ *  - regista eventos em `.security/cyber-sentinel-ledger.jsonl`;
+ *  - alerta uma integração HITL opcional e, em ataques graves, entra em Safe Mode
  *    até aprovação humana.
  */
 
@@ -24,7 +24,7 @@ const PLUGIN_DIR = path.dirname(fileURLToPath(import.meta.url))
 const HARNESS_DIR = path.resolve(PLUGIN_DIR, '..', '..')
 const ENV_FILE = path.join(HARNESS_DIR, '.env')
 const LEDGER_FILE =
-  process.env.CYBER_SENTINEL_LEDGER_FILE ?? path.join(HARNESS_DIR, '.security', 'mds-provenance-ledger.jsonl')
+  process.env.CYBER_SENTINEL_LEDGER_FILE ?? path.join(HARNESS_DIR, '.security', 'cyber-sentinel-ledger.jsonl')
 const SENTINEL_PORT = Number(process.env.CYBER_SENTINEL_PORT ?? 8092)
 const RATE_LIMIT = 50
 const RATE_WINDOW_MS = 60_000

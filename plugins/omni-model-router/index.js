@@ -289,7 +289,7 @@ function recordCost(db, event) {
       event.summaryUsed ? 1 : 0,
     )
   } catch (error) {
-    // O router continua; o ledger de custos é acessório.
+    // O router continua; o registo de custos é acessório.
     console.warn(`[Cost-Optimizer] cost event não registado: ${String(error)}`)
   }
 }

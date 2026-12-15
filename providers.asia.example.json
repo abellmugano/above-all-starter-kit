@@ -96,7 +96,7 @@
       },
       "notes": [
         "Ollama local é o primeiro nível; o gateway regional MENA é o segundo nível.",
-        "Restringir egress ao endpoint regional aprovado e manter logs/ledger no país/região acordados.",
+        "Restringir egress ao endpoint regional aprovado e manter os registos de auditoria no país/região acordados.",
         "API key apenas via MENA_CLOUD_API_KEY no ambiente."
       ]
     }

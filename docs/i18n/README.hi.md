@@ -9,6 +9,6 @@ Starter Kit का संक्षिप्त हिन्दी सारा�
 - **डिफ़ॉल्ट रूप से fail-closed** — PII कभी cloud पर नहीं जाता; स्थानीय Ollama अनुपलब्ध होने पर अनुरोध रुक जाता है।
 - **रिपॉज़िटरी में कोई गुप्त कुंजी नहीं** — API keys केवल environment/स्थानीय `.env` में, कभी version नहीं।
 
-उपयोगी दस्तावेज़: [Data residency](../DATA_RESIDENCY.md) · [Unicode canonicalization](../CANONICALIZATION.md) · [HITL/अलर्ट टेम्पलेट](./HITL_TEMPLATES.md)।
+उपयोगी दस्तावेज़: [HITL/अलर्ट टेम्पलेट](./HITL_TEMPLATES.md)।
 
 **लाइसेंस:** कोड Apache-2.0 के अंतर्गत। **Brand:** Above All emblem — brand asset of Abel Mugano (प्रतीक Apache-2.0 से आवृत नहीं है)।

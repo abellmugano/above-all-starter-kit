@@ -9,6 +9,6 @@ Starter Kit 简体中文摘要。完整主文档仍为英文 [README](../../READ
 - **默认 fail-closed**：PII 不会发往云端；本地 Ollama 不可用时请求被阻止。
 - **仓库不含密钥**：API key 只放在环境变量/本地 `.env`（不版本化）。
 
-相关文档：[数据驻留](../DATA_RESIDENCY.md) · [Unicode 规范化与 JCS](../CANONICALIZATION.md) · [HITL/告警模板](./HITL_TEMPLATES.md)。
+相关文档：[HITL/告警模板](./HITL_TEMPLATES.md)。
 
 **许可证：** 代码采用 Apache-2.0。**Brand:** Above All emblem — brand asset of Abel Mugano（徽章不在此许可证范围内）。

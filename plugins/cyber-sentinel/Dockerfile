@@ -22,7 +22,7 @@ LABEL org.opencontainers.image.title="Above All Starter Kit Cyber Sentinel" \
 ENV NODE_ENV=production \
     CYBER_SENTINEL_BIND=0.0.0.0 \
     CYBER_SENTINEL_PORT=8092 \
-    LEDGER_FILE=/app/data/mds-provenance-ledger.jsonl
+    LEDGER_FILE=/app/data/cyber-sentinel-ledger.jsonl
 RUN addgroup -S -g 10001 app && adduser -S -u 10001 -G app app
 WORKDIR /app
 COPY --from=builder --chown=app:app /build/package.json /build/standalone.js ./

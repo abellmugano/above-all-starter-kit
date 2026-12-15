@@ -33,7 +33,7 @@ secrets, customer data, or production URLs into a public thread.
 ### What to include
 
 - Affected component and version/commit (for example
-  `omni-model-router@0.1.0`, `cyber-sentinel`, MDS-Core API, BFF).
+  `omni-model-router@0.1.0`, `cyber-sentinel`, or the Starter Kit package).
 - Impact: what an attacker gains (prompt-injection bypass, PII reaching a
   cloud provider, authentication bypass, signature forgery, secret exposure).
 - Reproduction: minimal steps, configuration, and a sanitized proof of
@@ -61,16 +61,13 @@ In scope:
 - `omni-model-router`: PII detection bypass, silent cloud fallback, routing
   rules that leak sensitive prompts, cost-accounting manipulation.
 - `cyber-sentinel`: prompt/SQL injection bypass, rate-limit evasion, Safe
-  Mode escape, ledger tampering, fail-open behaviour.
-- MDS-Core: canonical-hash collisions, state-machine bypass, authorization
-  forgery, provenance tampering, API-key handling.
-- UIA and UIA Gatekeeper: forged audit evidence, `uia_pass_token` forgery,
-  gate bypass.
-- Async HITL: decision-token replay, approval forgery, webhook spoofing.
-- Above All UI / BFF: authentication bypass, secret exposure to the browser,
-  SSRF, XSS.
+  Mode escape, local event-log tampering, fail-open behaviour.
 - Starter Kit: `docker-compose.yml`, `providers.json`, plugin packaging, and
   install instructions that would make a default deployment unsafe.
+
+Enterprise components are proprietary and are out of scope for this public
+repository; report any issues in those components through the private channel
+provided by the maintainers.
 
 Out of scope:
 
@@ -102,12 +99,12 @@ from them are in scope:
 
 - **Fail-closed.** Prompt-injection hits block the model call; PII requests
   never fall back to the cloud; a failed audit does not receive a pass token.
-- **Human-in-the-loop.** Destructive actions and irreversible artefacts wait
-  for an explicit human decision; rejection keeps the block.
+- **Human-in-the-loop.** Actions that require an explicit human decision stay
+  blocked until approved; rejection keeps the block.
 - **Secrets stay out of the repository.** `.env`, databases, logs, and drafts
   are ignored; only `*.example` templates are versioned.
-- **Provenance is append-only.** Artefact hashes and parent edges are not
-  rewritten after submission.
+- **Local event log is append-only.** The public Sentinel kit does not rewrite
+  its local audit events after they are written.
 
 ## For maintainers
 

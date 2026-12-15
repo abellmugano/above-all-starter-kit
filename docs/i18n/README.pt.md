@@ -9,6 +9,6 @@ Resumo em português do Starter Kit. O guia completo e principal continua em ing
 - **Fail-closed por defeito** — PII nunca é enviado para cloud; se o Ollama local falhar, o pedido é bloqueado.
 - **Sem segredos no repositório** — chaves apenas via variáveis de ambiente/`.env` local (nunca versionado).
 
-Documentação útil: [Data residency](../DATA_RESIDENCY.md) · [Canonicalização Unicode](../CANONICALIZATION.md) · [Templates HITL/alerta](./HITL_TEMPLATES.md).
+Documentação útil: [Templates HITL/alerta](./HITL_TEMPLATES.md).
 
 **Licença:** código Apache-2.0. **Brand:** Above All emblem — brand asset of Abel Mugano (o emblema não é abrangido pela Apache-2.0).
